@@ -1,0 +1,42 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'"><title>Katalog Multi Akun</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fa;color:#182e44;font:14px 'Segoe UI';overflow:hidden}button,input{font:inherit;border:0;border-radius:7px;padding:9px 12px;color:inherit;background:white}button{cursor:pointer;font-weight:600}button:hover{background:#def1ec;color:#006c61}aside{position:fixed;inset:0 auto 0 0;width:224px;background:#12293e;color:#fff;padding:16px 12px;display:flex;flex-direction:column;gap:9px}aside button{background:transparent;text-align:left}h2{font-size:18px;margin:4px 6px 15px}small{font-size:12px;font-weight:400;opacity:.78;display:block}aside small{color:#b5cbd9}aside>small{letter-spacing:1.5px;margin:14px 8px 2px}#accounts{flex:1;overflow:auto}.account{display:flex;align-items:center;gap:10px;width:100%;margin-bottom:5px;padding:10px 7px}.account span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.account b{background:#30506a;border-radius:50%;min-width:32px;text-align:center;line-height:32px;color:#fff}.active,.primary{background:#00786b;color:white}.active b{background:#fff;color:#00786b}.active small{color:white}header,main{margin-left:224px}header{height:94px;background:white;border-bottom:1px solid #dae2eb}nav,#tabs{height:47px;display:flex;align-items:center;gap:4px;padding:5px 12px}#tabs{background:#e4ebf2;overflow:auto;white-space:nowrap}#tabs button{max-width:205px;overflow:hidden;text-overflow:ellipsis}#tabs .off{background:transparent}#url{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;background:#f1f5f8;padding:8px;border-radius:8px}select{padding:8px;border:1px solid #dbe3ea;border-radius:7px}main{padding:28px;overflow:auto;height:calc(100vh - 94px)}h1{margin:0 0 8px;font-size:26px}p{color:#576d80;line-height:1.6}.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}.tiles button{text-align:left;padding:18px;border:1px solid #e2e9ef}.tiles b{font-size:30px;display:block;color:#00786b}#rows{background:white;border-radius:12px;padding:14px;margin-top:12px}#rows button{width:100%;text-align:left;border-bottom:1px solid #e8eef3;padding:13px}dialog{border:0;border-radius:14px;padding:24px}dialog input{display:block;border:1px solid #bbc9d6;margin:12px 0;width:300px}#search{width:100%;color:#16324b}#hint{margin:0 7px;overflow-wrap:anywhere}
+#accounts>div{display:flex;align-items:center}.account{min-width:0;flex:1}.gear{padding:9px 6px;font-size:17px;color:#c3d5e0}aside{gap:4px}#accounts{min-height:80px}aside>small{margin-top:6px}dialog{width:400px}dialog::backdrop{background:#12293e80}dialog input:not([type=checkbox]),dialog select{width:100%;margin:5px 0 13px}dialog input[type=checkbox]{display:inline;width:auto}dialog p{font-size:13px}dialog label{display:block}dialog h2{margin-left:0}#single{background:#e6f3f1;color:#006c61}#backup,#restore{font-size:13px;padding:8px}
+.noteBtn{padding:4px;width:29px;flex:none;font-size:18px;color:#c2d6e3}.noteBtn.marked{color:#ffce83;background:#30465a}
+.account small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.account .preview{color:#ffda9e;opacity:1;margin-top:3px}.account.active .preview{color:#ffefca}
+#notePanel:not([hidden]){position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;gap:12px;background:#12293e;padding:16px 12px;overflow:auto}
+#notePanel h2{margin:0;overflow-wrap:anywhere}#notePanel label{font-weight:600}#notePanel textarea{flex:1;min-height:150px;font:14px/1.55 'Segoe UI';border:0;border-radius:8px;padding:10px;resize:none;color:#142d44}
+#notePanel textarea:focus{outline:2px solid #5ad5be}#notePanel .primary{text-align:center}#notePanel small{opacity:1}#notePanel button:disabled{opacity:.55}
+</style>
+<aside><h2>Katalog Multi Akun</h2><button id="dash">▦　Pantauan nego</button><small>PROFIL PENYEDIA</small><input id="search" placeholder="Cari nama atau email"><div id="accounts"></div><button id="add">＋　Tambah akun</button><div><button id="backup">↓ Backup</button><button id="restore">↑ Restore</button></div><small id="hint"></small></aside>
+<form id="notePanel" hidden>
+<button type="button" id="noteBack">← Kembali ke akun</button>
+<h2 id="noteName"></h2>
+<small id="noteTime"></small>
+<label for="noteText">Catatan progres</label>
+<textarea id="noteText" maxlength="2000" placeholder="Contoh&#10;Harga sudah dibalas. Tunggu respons pembeli. Cek lagi Jumat."></textarea>
+<small id="noteCount"></small>
+<small>Catatan lokal ikut dalam backup. Jangan tulis kata sandi atau OTP.</small>
+<span id="noteError" role="alert"></span>
+<button type="submit" class="primary" id="noteSave">Simpan catatan</button>
+</form>
+<header><div id="tabs"></div><nav id="tools"></nav></header>
+<main id="main"><h1>Pantauan negosiasi</h1><p id="summary"></p><div id="tiles" class="tiles"></div>
+<input id="query" placeholder="Cari paket atau akun"> <button id="all">Semua status</button> <label><input type="checkbox" checked id="auto"> Otomatis 5 menit</label>
+<div id="rows"></div><p>Pilih akun di kiri untuk membuka portal. Tekan Ctrl + Shift + 1–9 di halaman portal untuk berpindah sesuai urutan profil. Tab masing-masing akun tetap terbuka.</p></main>
+<dialog id="dialog"><form id="form">
+<h2 id="heading">Tambah akun</h2>
+<label>Nama profil<input required maxlength="50" name="name"></label>
+<label>Email profil<input type="email" maxlength="254" name="email" placeholder="Opsional"></label>
+<div id="preferences">
+<label>Kata sandi INAPROC untuk autofill<input type="password" name="secret" maxlength="1024" autocomplete="new-password" placeholder="Opsional"></label>
+<small id="secretNote"></small>
+<label id="forgetLine"><input type="checkbox" name="forget"> Hapus kata sandi tersimpan</label>
+<label>Halaman saat pertama dibuka<select name="start"></select></label>
+<label><input type="checkbox" name="watch"> Sertakan dalam pantauan nego</label>
+<p>Email dan kata sandi diisi pada halaman login INAPROC. Mengubah email menghapus kata sandi lama. Perubahan tidak mengganti sesi yang aktif.</p>
+<button type="button" id="single">Backup akun ini</button>
+</div>
+<p>Backup JSON memuat identitas dan pengaturan lokal. Simpan secara pribadi. Sesi login dan kata sandi tidak disertakan.</p>
+<button type="button" id="cancel">Batal</button><button class="primary">Simpan</button></form></dialog>
+<script src="ui.js"></script></html>
