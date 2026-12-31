@@ -4,11 +4,11 @@ Unduh Katalog-Windows-x64.zip dari Releases dan ekstrak ke folder yang bisa ditu
 
 ## Pembaruan
 
-Pasang [GitHub CLI](https://cli.github.com/) dan jalankan `gh auth login` sekali dengan akun yang punya akses baca ke mhdr1zky/katalog-multi-akun. Tanpa akses ini aplikasi tetap bisa digunakan. Klik status versi di kiri untuk mencoba lagi.
+Sejak v1.0.1, pembaruan diunduh langsung dari GitHub tanpa login. Pengguna v1.0.0 tanpa GitHub CLI perlu mengekstrak ZIP terbaru sekali ke folder baru. Klik status versi di kiri untuk memeriksa kembali.
 
 Saat aplikasi dibuka dan setiap enam jam, aplikasi memeriksa rilis stabil terbaru dan mengunduh ZIP jika versinya lebih tinggi. Setelah SHA-256 cocok dengan metadata GitHub, versi baru disiapkan di updates. Simpan pekerjaan, tutup semua jendela, lalu gunakan peluncur CMD yang sama. Untuk kembali ke versi bawaan saat ada masalah, tutup aplikasi dan pindahkan folder updates keluar dari folder aplikasi sebelum membuka kembali.
 
-Profil dan sesi tersimpan di %LOCALAPPDATA%\KatalogNego. Pastikan akun di portal sesuai sebelum bertransaksi. Backup profil JSON tidak mencakup sesi atau kata sandi.
+Profil dan sesi tersimpan di %LOCALAPPDATA%\KatalogNego. Rilis hanya menyertakan aplikasi. Nama, email, catatan, pengaturan profil, sesi dan kata sandi lokal tidak dikirim ke GitHub. Pastikan akun di portal sesuai sebelum bertransaksi. Backup profil JSON tidak mencakup sesi atau kata sandi.
 
 ## Membuat rilis
 

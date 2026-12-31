@@ -9,7 +9,16 @@
 !/Katalog Grafis Kompatibel.cmd
 !/browser/
 /browser/*
-!/browser/*.cjs
+!/browser/identity-preload.cjs
+!/browser/identity.cjs
+!/browser/login.cjs
+!/browser/logout.cjs
+!/browser/main.cjs
+!/browser/preload.cjs
+!/browser/scan.cjs
+!/browser/test_identity.cjs
+!/browser/test_logout.cjs
+!/browser/test_sessions.cjs
 !/browser/accounts.py
 !/browser/test_accounts.py
 !/browser/ui.js

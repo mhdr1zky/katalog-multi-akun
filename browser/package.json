@@ -1,1 +1,1 @@
-{"name":"katalog-multi-akun","version":"1.0.0","main":"main.cjs","private":true,"dependencies":{"electron":"45.8.2"}}
+{"name":"katalog-multi-akun","version":"1.0.1","main":"main.cjs","private":true,"dependencies":{"electron":"45.8.2"}}

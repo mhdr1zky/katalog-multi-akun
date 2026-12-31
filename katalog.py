@@ -1,4 +1,7 @@
 import hashlib, json, os, re, shutil, subprocess, sys, tempfile, zipfile
+from urllib.request import urlopen
+from urllib.error import URLError
+from http.client import HTTPException
 from pathlib import Path, PureWindowsPath
 
 ROOT = Path(__file__).resolve().parent
@@ -51,14 +54,9 @@ def stage(base, archive, digest, name):
         pointer.replace(updates/'current')
 
 def check(base):
-    gh = shutil.which('gh.exe')
-    if not gh:
-        return 'Pasang GitHub CLI dan jalankan gh auth login'
-    def run(*args):
-        return subprocess.check_output([gh,*args],stderr=subprocess.DEVNULL,stdin=subprocess.DEVNULL,
-            creationflags=subprocess.CREATE_NO_WINDOW,timeout=300,env={**os.environ,'GH_PROMPT_DISABLED':'1'})
     try:
-        release = json.loads(run('api','--hostname','github.com','repos/'+REPO+'/releases/latest'))
+        with urlopen('https://api.github.com/repos/'+REPO+'/releases/latest', timeout=20) as response:
+            release = json.load(response)
         if release['draft'] or release['prerelease']:
             raise ValueError()
         tag = release['tag_name']
@@ -67,12 +65,14 @@ def check(base):
         asset = next(a for a in release['assets'] if a['name']==ASSET)
         if latest > version(installed(select(base))):
             with tempfile.TemporaryDirectory() as tmp:
-                run('release','download',tag,'-R','github.com/'+REPO,'-p',ASSET,'-D',tmp)
+                url = 'https://github.com/'+REPO+'/releases/download/'+tag+'/'+ASSET
+                with urlopen(url, timeout=90) as response, (Path(tmp)/ASSET).open('xb') as output:
+                    shutil.copyfileobj(response,output,1024*1024)
                 stage(base, Path(tmp)/ASSET,asset['digest'],name)
         active = installed(select(base))
         return 'Siap v'+active+' saat dibuka lagi' if active!=installed(ROOT) else 'Versi terbaru'
-    except subprocess.SubprocessError:
-        return 'Periksa koneksi dan gh auth login'
+    except (URLError,TimeoutError,HTTPException):
+        return 'Periksa koneksi ke GitHub'
     except (OSError,ValueError,KeyError,TypeError,StopIteration,zipfile.BadZipFile):
         return 'Gagal memverifikasi atau memasang rilis'
 
